@@ -5,10 +5,12 @@ pygame.init() # Initialized all the pygame functionallity \
 clock = pygame.time.Clock() # FPS - frames per second
 FPS = 60
 
-screen_width = 1500
-screen_height = 2000
+screen_width = 1000
+screen_height = 800
 LIGHT_PINK = (255, 182, 193)
 BLACK = (0, 0, 0)
+BLUE = (20,30,200)
+ACTIVE_COLOR = BLACK
 
 screen = pygame.display.set_mode((screen_width, screen_height)) # (100, 100) - tuple
 Unicorn = pygame.image.load("Unicorn.png")
@@ -22,8 +24,20 @@ while running: #game cycle
         if event.type == pygame.QUIT:
             running = False
 
+        if event.type == pygame.MOUSEBUTTONDOWN:
+            if ACTIVE_COLOR == BLACK:
+                ACTIVE_COLOR = BLUE
+            else: ACTIVE_COLOR = BLACK
+                
+            
+
+
+        
+
+    button_rect = pygame.Rect(10, 10, 200, 200)
+
     screen.fill(LIGHT_PINK)
-    pygame.draw.rect(screen, BLACK, (500,300, 200, 100)) # (x, y, width, height)
+    pygame.draw.rect(screen, ACTIVE_COLOR, button_rect) # (x, y, width, height)
 
     screen.blit(Unicorn_scale, (100, 100)) # (x, y) - tuple
 
