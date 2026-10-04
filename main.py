@@ -25,10 +25,10 @@ while running: #game cycle
             running = False
 
         if event.type == pygame.MOUSEBUTTONDOWN:
-            if ACTIVE_COLOR == BLACK:
-                ACTIVE_COLOR = BLUE
-            else: ACTIVE_COLOR = BLACK
-                
+            if button_rect.collidepoint(event.pos):
+                if ACTIVE_COLOR == BLACK:
+                    ACTIVE_COLOR = BLUE
+                else: ACTIVE_COLOR = BLACK
             
 
 
