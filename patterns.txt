@@ -1,3 +1,4 @@
 In my code I use the following patterns:
 1) DRY
-2)Single responsibility
+2) Single responsibility
+3) OOP
