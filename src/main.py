@@ -1,20 +1,25 @@
 import pygame
 
+from src.background_class import Background
+from src.doll_class import Doll
+from src.setting import screen_height, screen_width, FPS
+from src.colors import *
+
+# def view()
+
 pygame.init() # Initialized all the pygame functionallity \
 
 clock = pygame.time.Clock() # FPS - frames per second
-FPS = 60
-
-screen_width = 1000
-screen_height = 800
-LIGHT_PINK = (255, 182, 193)
-BLACK = (0, 0, 0)
-BLUE = (20,30,200)
-ACTIVE_COLOR = BLACK
 
 screen = pygame.display.set_mode((screen_width, screen_height)) # (100, 100) - tuple
-Unicorn = pygame.image.load("Unicorn.png")
-Unicorn_scale = pygame.transform.scale(Unicorn, (200, 200)) # (width, height) - tuple
+
+skin2_image = pygame.image.load("images/body/skin_2.jpeg")
+skin2_scale = pygame.transform.scale(skin2_image, (200, 200))
+doll = Doll((250,300), skin2_scale)
+
+background1_image = pygame.image.load("images/backgrounds/background1.png")
+background1_scale = pygame.transform.scale(background1_image, (screen_width, screen_height))
+background1 = Background((0,0), background1_scale)
 
 running = True
 while running: #game cycle
@@ -29,17 +34,16 @@ while running: #game cycle
                 if ACTIVE_COLOR == BLACK:
                     ACTIVE_COLOR = BLUE
                 else: ACTIVE_COLOR = BLACK
-            
-
-
-        
 
     button_rect = pygame.Rect(10, 10, 200, 200)
 
-    screen.fill(LIGHT_PINK)
-    pygame.draw.rect(screen, ACTIVE_COLOR, button_rect) # (x, y, width, height)
+    background1.fill(screen)
+    
+    #pygame.draw.rect(screen, ACTIVE_COLOR, button_rect) # (x, y, width, height)
 
-    screen.blit(Unicorn_scale, (100, 100)) # (x, y) - tuple
+    #doll.draw_on(screen)
+
+#    screen.blit(Unicorn_scale, (100, 100)) # (x, y) - tuple
 
     pygame.display.update()
     clock.tick(FPS) # 60 FPS
