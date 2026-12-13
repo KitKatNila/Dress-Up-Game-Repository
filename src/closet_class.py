@@ -1,5 +1,5 @@
 class Closet:
-    def __init__(self, pos, img, clothes):
+    def __init__(self, pos, img, clothes): #pos: position of closet, img: closet image, clothes: clothes list
         self.pos= pos
         self.img = img
         self.clothes = clothes
