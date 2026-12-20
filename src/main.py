@@ -6,6 +6,7 @@ from src.background_class import Background
 from src.doll_class import Doll
 from src.setting import screen_height, screen_width, FPS
 from src.colors import *
+from src.closet_class import Closet
 
 
 pygame.init()
@@ -14,9 +15,13 @@ clock = pygame.time.Clock()
 
 screen = pygame.display.set_mode((screen_width, screen_height))
 
+closet_panel = pygame.image.load("images/closet_ai/closet_1.png")
+closet_panel = pygame.transform.scale(closet_panel, (700, 675))
+closet = Closet((475, 10), closet_panel, [])
+
 skin2_image = pygame.image.load("images/body/skin_2.jpeg")
-skin2_scale = pygame.transform.scale(skin2_image, (200, 200))
-doll = Doll((250,300), skin2_scale)
+skin2_image = pygame.transform.scale(skin2_image, (200, 200))
+doll = Doll((250,300), skin2_image)
 
 background1_image = pygame.image.load("images/backgrounds/background1.png")
 background1_scale = pygame.transform.scale(background1_image, (screen_width, screen_height))
@@ -47,6 +52,8 @@ while running:
             running = False
 
     background1.fill(screen)
+
+    closet.draw_on(screen)
     
     closet_1_object.draw_on(screen)
 
