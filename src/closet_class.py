@@ -1,5 +1,18 @@
+'''Module with closet class implementation.'''
+
+
 class Closet:
-    def __init__(self, pos, img, clothes):
+    """Class to imitate closet in game."""
+
+    def __init__(self, pos, img, clothes): # pos , img, clothes
+        """Initialize start data of object
+
+        args:
+            pos: position of sprite using (x, y) coordinates;
+            img: image of sprite;
+            clothes: list of clothes.
+        
+        """
         self.pos= pos
         self.img = img
         self.clothes = clothes
